@@ -98,3 +98,6 @@ footer.site .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-bet
   .nav nav{flex-wrap:nowrap;overflow-x:auto;font-size:13.5px;gap:13px;padding-bottom:2px}
   .nav nav a{white-space:nowrap}
 }
+
+/* info chip: visibly non-interactive status label (replaces the disabled demo button that read as broken) */
+.chip{display:inline-block;background:#FFF7E8;border:1.5px dashed var(--amber);color:#92600A;padding:10px 22px;border-radius:12px;font-weight:700;cursor:default}
