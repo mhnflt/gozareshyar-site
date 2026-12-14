@@ -1,0 +1,100 @@
+/* GozareshYar — shared styles. One file, no framework. Brand: blue #1D4ED8, green #34D399, amber #F59E0B */
+/* Shabnam self-hosted (Radio MS lesson: the boss chose Shabnam for Persian sites and rejected the previous font). No external CDN, font-display:swap, Tahoma/system-ui fallback. Font URLs carry ?v=1 and this file is version-named (style-v2.css) for cache-busting — see LESSONS-APPLIED.md */
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-400.woff2?v=1") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-500.woff2?v=1") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-700.woff2?v=1") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-700.woff2?v=1") format("woff2");font-weight:800 900;font-style:normal;font-display:swap}
+:root{
+  --blue:#1D4ED8; --blue-dark:#173E9E; --ink:#111827; --muted:#6B7280;
+  --green:#0E9F6E; --amber:#F59E0B; --bg:#F7F9FE; --card:#fff; --line:#E3E9F6;
+  --radius:16px; --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Shabnam",Tahoma,system-ui,sans-serif;line-height:1.9;font-size:16.5px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.4;margin:0 0 14px}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.5;margin:0 0 12px}
+h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+section{padding:52px 0}
+section.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* header */
+header.site{position:sticky;top:0;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:22px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.nav .brand{display:flex;align-items:center}
+.nav .brand img{height:44px;width:auto}
+.nav nav{display:flex;gap:18px;margin-inline-start:auto;flex-wrap:wrap;font-size:15.5px}
+.nav nav a{color:var(--ink)}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:10px 22px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+.btn:hover{background:var(--blue-dark);text-decoration:none}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.btn[disabled]{background:#6B7280;color:#fff;cursor:not-allowed}
+/* visible keyboard focus (round-1 fix #12) */
+a:focus-visible,.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+/* hero */
+.hero{padding:64px 0 48px;text-align:center}
+.hero .sub{font-size:clamp(17px,2.6vw,21px);color:#374151;max-width:760px;margin:0 auto 22px}
+.notice{max-width:820px;margin:26px auto 0;background:#FFF7E8;border:1px solid #F3D9A4;border-radius:var(--radius);padding:14px 18px;font-size:15px;text-align:right}
+.notice b{color:#92600A}
+.hero .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* cards / pillars */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ic{color:var(--blue);line-height:1;margin-bottom:10px}
+.card .ic svg{width:30px;height:30px;display:block}
+.card p{color:#374151;margin:0}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step::before{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+/* Persian numerals in step counters (round-1 fix #10) */
+.steps .step:nth-child(1)::before{content:"۱"}
+.steps .step:nth-child(2)::before{content:"۲"}
+.steps .step:nth-child(3)::before{content:"۳"}
+.step p{color:#374151;margin:0}
+
+/* pricing table (Novinhub-style clarity) */
+.table-wrap{overflow-x:auto}
+table.price{width:100%;min-width:600px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:16px}
+table.price th,table.price td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line)}
+table.price thead th{background:var(--blue);color:#fff}
+table.price tbody tr:last-child td{border-bottom:0}
+table.price .amt{font-weight:800;white-space:nowrap}
+.free{color:var(--green);font-weight:800}
+
+/* sample preview card (round-1 fix #5: no iframe, no nested scroll — full report opens as its own page) */
+.preview{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.preview ul{margin:0 0 18px;padding-right:20px;color:#374151}
+
+/* pre-registration note (round-2 fix #1: the mailto waitlist form was removed; no form fields remain) */
+.wl-note{font-size:14px;color:var(--muted);max-width:640px}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+details summary{font-weight:700;cursor:pointer}
+details p{color:#374151;margin:8px 0 0}
+
+/* footer */
+footer.site{background:#0F1F45;color:#D6DEEE;padding:36px 0;font-size:15px}
+footer.site a{color:#9DB9F2}
+footer.site .cols{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+
+@media(max-width:760px){
+  .grid3,.steps{grid-template-columns:1fr}
+  section{padding:38px 0}
+  table.price{font-size:15px}
+  /* compact single-row header on mobile (round-1 fix #7) */
+  .nav{gap:10px;padding-top:8px;padding-bottom:8px;flex-wrap:nowrap}
+  .nav .brand img{height:34px}
+  .nav nav{flex-wrap:nowrap;overflow-x:auto;font-size:13.5px;gap:13px;padding-bottom:2px}
+  .nav nav a{white-space:nowrap}
+}

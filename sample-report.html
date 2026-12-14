@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نمونه گزارش ماهانه — سئو + اینستاگرام (داده نمونه)</title>
+<meta name="description" content="نمونه گزارش ماهانه گزارش‌یار با داده نمونه: سئو و اینستاگرام در یک سند فارسی شمسی. صفحه اصلی نمونه در sample.html است.">
+<!-- Round-1 fix #1: this raw report file is a shareable asset, not a second landing page — keep it out of the index and point canonical at the sample page -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://gozareshyar.com/sample.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="گزارش‌یار">
+<meta property="og:title" content="نمونه گزارش ماهانه — گزارش‌یار (داده نمونه)">
+<meta property="og:description" content="قالب گزارش ماهانه گزارش‌یار با داده نمونه: سئو و اینستاگرام در یک سند.">
+<meta property="og:url" content="https://gozareshyar.com/sample.html">
+<meta property="og:image" content="https://gozareshyar.com/assets/og.png">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  /* Brand-aligned report theme (round-1 fix #6): same palette and font direction as the site — blue #1D4ED8 + Shabnam */
+  /* Self-contained font stack (round-2 fix #5): @font-face lives in this file; the report no longer depends on the site stylesheet */
+  @font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-400.woff2?v=1") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-500.woff2?v=1") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-700.woff2?v=1") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Shabnam";src:url("assets/fonts/shabnam-700.woff2?v=1") format("woff2");font-weight:800 900;font-style:normal;font-display:swap}
+  *{box-sizing:border-box} body{margin:0;background:#F7F9FE;color:#111827;font-family:"Shabnam",Tahoma,system-ui,sans-serif;line-height:1.9}
+  .page{max-width:860px;margin:24px auto;background:#fff;border-radius:18px;padding:36px 40px;box-shadow:0 10px 40px rgba(23,62,158,.12);position:relative;overflow:hidden}
+  .sample{position:absolute;top:22px;left:-42px;transform:rotate(-35deg);background:#F59E0B;color:#fff;padding:4px 52px;font-weight:bold;font-size:14px}
+  .mockbar{background:#FFF7E8;border:1px solid #F3D9A4;border-radius:10px;padding:8px 14px;font-size:13px;margin-bottom:18px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #1D4ED8;padding-bottom:16px}
+  .agency{color:#1D4ED8;font-weight:bold;font-size:15px} h1{font-size:26px;margin:6px 0 2px} .sub{color:#6B7280;font-size:14px}
+  .verdict{background:#EEF3FE;border:1px solid #C7D6F8;border-radius:14px;padding:16px 20px;margin:22px 0;font-size:16px}
+  .verdict b{color:#1D4ED8}
+  h2{font-size:19px;color:#1D4ED8;margin:28px 0 10px}
+  .src{color:#6B7280;font-size:12px;margin-top:-6px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:#F7F9FE;border:1px solid #E3E9F6;border-radius:14px;padding:14px;text-align:center}
+  .card .n{font-size:24px;font-weight:bold} .card .l{color:#6B7280;font-size:13px}
+  .up{color:#0E9F6E;font-weight:bold;font-size:13px} .down{color:#c0392b;font-weight:bold;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:8px 10px;border-bottom:1px solid #eee;text-align:right}
+  th{color:#1D4ED8}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{border-radius:14px;padding:14px 18px;font-size:15px}
+  .good{background:#E7F6F0;border:1px solid #BFE6D8}.risk{background:#FFF7E8;border:1px solid #F3D9A4}
+  ul{margin:6px 0;padding-right:20px}
+  footer{margin-top:30px;border-top:1px solid #eee;padding-top:14px;color:#6B7280;font-size:13px;display:flex;justify-content:space-between}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.page{padding:24px 18px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="sample">نمونه</div>
+  <div class="mockbar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4L12 3.5z"/><path d="M12 10v4.2"/><path d="M12 17.2v.3"/></svg> <b>داده نمونه:</b> همه اعداد این سند ساختگی و فقط برای نمایش قالب گزارش‌اند؛ گزارش واقعی از داده اتصال خودتان ساخته می‌شود.</div>
+  <header>
+    <div>
+      <div class="agency">لوگوی آژانس شما اینجاست</div>
+      <h1>گزارش ماهانه عملکرد دیجیتال</h1>
+      <div class="sub">کلینیک دندان‌پزشکی «نمونه» — آبان ۱۴۰۵ · سئو + اینستاگرام در یک سند</div>
+    </div>
+    <div class="sub">تهیه‌شده خودکار<br>ارسال: ۵ آذر ۱۴۰۵</div>
+  </header>
+
+  <div class="verdict"><b>خلاصه ماه در یک نگاه:</b> در این ماه نمونه، کلیک‌های گوگل نسبت به ماه قبل بیشتر شده و جایگاه چند عبارت کلیدی بهتر شده است؛ در اینستاگرام هم تعداد بازدید محتوا و ذخیره پست‌های آموزشی بالاتر رفته است. این‌ها مشاهده‌های همین ماه‌اند؛ گزارش‌یار بین کانال‌ها رابطه علت‌ومعلولی ادعا نمی‌کند، فقط عدد هر کانال را کنار هم می‌گذارد تا خودتان قضاوت کنید.</div>
+
+  <h2>۱) گوگل و سئو</h2>
+  <div class="src">منبع: Google Search Console — همه اعداد: داده نمونه</div>
+  <div class="grid">
+    <div class="card"><div class="n">۴٬۲۸۰</div><div class="l">کلیک از گوگل</div><div class="up">▲ ۳۱٪ نسبت به مهر</div></div>
+    <div class="card"><div class="n">۵۸٬۹۰۰</div><div class="l">نمایش در نتایج گوگل (Impressions)</div><div class="up">▲ ۱۸٪</div></div>
+    <div class="card"><div class="n">۸٫۴</div><div class="l">میانگین جایگاه</div><div class="up">▲ از ۱۱٫۲</div></div>
+    <div class="card"><div class="n">۲۱۴</div><div class="l">رویداد تبدیل ثبت‌شده در GA4*</div><div class="up">▲ ۲۶٪</div></div>
+  </div>
+  <p class="src">* رویداد تبدیل (تماس/رزرو) فقط در صورتی در گزارش می‌آید که در GA4 سایت شما تنظیم شده باشد؛ در صورت تنظیم بودن، عدد از GA4 خوانده می‌شود و در غیر این صورت این بخش حذف می‌شود.</p>
+  <table>
+    <tr><th>عبارت جستجو</th><th>جایگاه</th><th>کلیک ماه</th><th>تغییر</th></tr>
+    <tr><td>ایمپلنت دندان تهران</td><td>۳</td><td>۹۴۰</td><td class="up">▲ از ۷</td></tr>
+    <tr><td>هزینه لمینت دندان</td><td>۵</td><td>۶۱۰</td><td class="up">▲ از ۹</td></tr>
+    <tr><td>دندان‌پزشک شبانه‌روزی</td><td>۸</td><td>۳۸۵</td><td class="down">▼ از ۶</td></tr>
+  </table>
+
+  <h2>۲) اینستاگرام</h2>
+  <div class="src">منبع: Instagram Insights — «بازدید» (Views) تعداد دفعات دیده‌شدن محتواست و با «دسترسی» (Reach) که تعداد حساب‌های یکتاست فرق دارد؛ این دو با هم جمع نمی‌شوند. همه اعداد: داده نمونه</div>
+  <div class="grid">
+    <div class="card"><div class="n">۱۸۴٬۰۰۰</div><div class="l">بازدید محتوا (Views)</div><div class="up">▲ ۴۴٪</div></div>
+    <div class="card"><div class="n">۹۶٬۴۰۰</div><div class="l">حساب‌های رسیده (Reach)</div><div class="up">▲ ۲۹٪</div></div>
+    <div class="card"><div class="n">+۱٬۸۲۰</div><div class="l">فالوئر جدید</div><div class="up">نسبت به +۹۱۰ در مهر</div></div>
+    <div class="card"><div class="n">۳٬۹۱۰</div><div class="l">ذخیره + اشتراک‌گذاری</div><div class="up">▲ ۹۲٪</div></div>
+  </div>
+  <p>پربازدیدترین محتوای این ماه نمونه: ریلز «قبل و بعد ایمپلنت» با ۴۱ هزار بازدید (Views) و ۱٬۹۸۰ ذخیره. هم‌زمان، عبارت «ایمپلنت» در گوگل هم بیشترین کلیک ماه را داشته است؛ گزارش‌یار این هم‌زمانی را فقط گزارش می‌کند و از آن نتیجه علت‌ومعلولی نمی‌گیرد.</p>
+
+  <div class="cols">
+    <div class="box good"><b>فرصت ماه بعد</b>
+      <ul>
+        <li>صفحه «هزینه لمینت» در جایگاه ۵ است؛ به‌روزرسانی محتوا و لینک‌سازی داخلی برایش در برنامه ماه بعد گذاشته می‌شود و نتیجه‌اش در گزارش بعد سنجیده می‌شود.</li>
+        <li>در این ماه نمونه، نرخ ذخیره ریلزهای قبل/بعد از میانگین پیج بالاتر بوده است؛ ادامه همین قالب در تقویم ماه بعد آمده است.</li>
+      </ul>
+    </div>
+    <div class="box risk"><b>ریسک و هشدار</b>
+      <ul>
+        <li>زمان بارگذاری صفحه رزرو روی موبایل در این داده نمونه ۵٫۸ ثانیه اندازه‌گیری شده است؛ گزارش‌یار اثر آن بر رزرو را تخمین نمی‌زند — فقط پیشنهاد می‌کند اصلاح و نتیجه‌اش ماه بعد با عدد واقعی سنجیده شود.</li>
+        <li>جایگاه «دندان‌پزشک شبانه‌روزی» نسبت به ماه قبل دو پله پایین‌تر است؛ علت قطعی از داده مشخص نیست و نیاز به بررسی جدا دارد.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>۳) برنامه ماه بعد</h2>
+  <ul>
+    <li>بهینه‌سازی صفحه هزینه لمینت + لینک‌سازی داخلی از مقالات پربازدید</li>
+    <li>ادامه قالب‌های پربازدید این ماه در تقویم انتشار</li>
+    <li>بررسی سرعت صفحه رزرو و سنجش نتیجه در گزارش آذر</li>
+  </ul>
+
+  <footer>
+    <span>این گزارش نمونه است؛ همه اعداد داده نمونه و ساختگی‌اند و قالب نهایی با لوگو و رنگ آژانس شما ساخته می‌شود.</span>
+    <span>صفحه ۱ از ۱</span>
+  </footer>
+</div>
+</body>
+</html>
