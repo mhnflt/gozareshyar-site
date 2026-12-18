@@ -75,8 +75,22 @@ table.price .amt{font-weight:800;white-space:nowrap}
 .preview{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
 .preview ul{margin:0 0 18px;padding-right:20px;color:#374151}
 
-/* pre-registration note (round-2 fix #1: the mailto waitlist form was removed; no form fields remain) */
+/* pilot waitlist form (2026-12-18: the form is real now — it posts to the
+   panel's /api/waitlist; the privacy page was updated the same day, as it
+   promised). Handle/phone inputs stay LTR like every form on the panel. */
 .wl-note{font-size:14px;color:var(--muted);max-width:640px}
+.wl-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:820px;margin:18px 0 12px}
+.wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wl-field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.wl-field input{width:100%;font-family:inherit;font-size:16px;border:1px solid #C9D4EC;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.wl-field input::placeholder{color:#9AA5B8}
+.wl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wl-btn{margin-top:16px;font-family:inherit;font-size:16.5px}
+.wl-btn[disabled]{opacity:.55;cursor:wait}
+.wl-msg{display:none;margin:12px 0 0;font-size:15px}
+.wl-msg.ok{display:block;color:var(--green);font-weight:700}
+.wl-msg.err{display:block;color:#B3261E;font-weight:700}
+@media(max-width:760px){.wl-grid{grid-template-columns:1fr}}
 
 /* faq */
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}

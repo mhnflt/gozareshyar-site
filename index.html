@@ -44,6 +44,7 @@
       <a href="guide-connect.html">راهنمای اتصال</a>
       <a href="#pricing">قیمت تست</a>
       <a href="#faq">پرسش‌های پرتکرار</a>
+      <a href="#waitlist">فهرست پایلوت</a>
     </nav>
   </div>
 </header>
@@ -141,13 +142,74 @@
 
   <section id="waitlist">
     <div class="wrap">
-      <h2>از شروع پایلوت باخبر شو</h2>
-      <p>پایلوت هنوز شروع نشده، برای همین <b>ثبت علاقه‌مندی هم هنوز باز نیست</b>. وقتی دامنه راه بیفتد و پایلوت شروع شود، از همین صفحه خبر می‌دهیم و بازش می‌کنیم — امروز هیچ فرمی اینجا نیست که ایمیل، شناسه یا دسترسی از تو بگیرد.</p>
-      <p>آن روز اگر خواستی زودتر باخبر شوی، راهش ایمیل است:</p>
-      <p>ایمیل گزارش‌یار: <span dir="ltr">hello@gozareshyar.com</span></p>
-      <p class="wl-note">این ایمیل با راه‌اندازی دامنه فعال می‌شود؛ تا آن روز چیزی برایش نفرست، چون هنوز صندوقی ندارد. اینکه با داده‌ها چطور رفتار می‌کنیم در <a href="privacy.html">صفحه حریم خصوصی</a> آمده.</p>
+      <h2>پایلوت گزارش‌یار: جواب کامنت‌ها، با تأیید خودت</h2>
+      <p>گزارش‌یار همین حالا با اولین مشتری‌اش زنده کار می‌کند: <b>رادیو ام‌اس</b> (<span dir="ltr">@radioms.fa</span>) — یک پیج واقعی که هر روز کامنت‌هایش با همین سیستم جواب داده می‌شود. کارش این است: کامنت‌های پیجت را می‌خواند و دسته‌بندی می‌کند، برای هر کدام پیش‌نویس جواب آماده می‌کند و <b>هیچ جوابی بدون تأیید تو ارسال نمی‌شود</b>. اتصال فقط از مسیر رسمی متاست؛ رمز اینستاگرامت را نه می‌گیریم، نه می‌بینیم.</p>
+      <p>ظرفیت پایلوت محدود است و نوبت‌ها به ترتیب ثبت در فهرست انتظار دعوت می‌شوند. اگر پیج فروشگاهی یا خدماتی داری و از جواب‌دادن دستی به کامنت‌های تکراری خسته‌ای، آیدی پیج و شماره‌ات را بگذار؛ وقتی نوبتت شد، خودمان خبرت می‌کنیم.</p>
+      <form class="wl-form" id="wl-form" novalidate>
+        <div class="wl-grid">
+          <div class="wl-field">
+            <label for="wl-handle">آیدی اینستاگرام پیج</label>
+            <input id="wl-handle" name="handle" type="text" dir="ltr" style="text-align:left" placeholder="yourpage" autocomplete="off" maxlength="40">
+          </div>
+          <div class="wl-field">
+            <label for="wl-phone">شماره موبایل</label>
+            <input id="wl-phone" name="phone" type="tel" dir="ltr" style="text-align:left" placeholder="09123456789" autocomplete="tel" maxlength="20">
+          </div>
+          <div class="wl-field">
+            <label for="wl-type">نوع کسب‌وکار <span class="muted">(اختیاری)</span></label>
+            <input id="wl-type" name="business_type" type="text" placeholder="مثلاً فروشگاه پوشاک" maxlength="80">
+          </div>
+        </div>
+        <div class="wl-hp" aria-hidden="true"><label>وب‌سایت<input id="wl-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn wl-btn" id="wl-submit" type="submit">ثبت در فهرست انتظار</button>
+        <p class="wl-msg" id="wl-msg" role="status"></p>
+      </form>
+      <p class="wl-note">شماره‌ات فقط برای خبرکردنِ شروع نوبتت استفاده می‌شود؛ نه به کسی داده می‌شود، نه پیام تبلیغاتی می‌گیری. اینکه با داده‌ها چطور رفتار می‌کنیم در <a href="privacy.html">صفحه حریم خصوصی</a> آمده.</p>
     </div>
   </section>
+  <script>
+  (function () {
+    var form = document.getElementById('wl-form');
+    if (!form) return;
+    var msg = document.getElementById('wl-msg');
+    var btn = document.getElementById('wl-submit');
+    function show(text, ok) {
+      msg.textContent = text;
+      msg.className = 'wl-msg ' + (ok ? 'ok' : 'err');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var handle = document.getElementById('wl-handle').value.trim();
+      var phone = document.getElementById('wl-phone').value.trim();
+      if (!handle) { show('آیدی اینستاگرام پیج را بنویس.', false); return; }
+      if (!phone) { show('شماره موبایل را بنویس.', false); return; }
+      btn.disabled = true; show('', true); msg.className = 'wl-msg';
+      fetch('https://panel.gozareshyar.com/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          handle: handle,
+          phone: phone,
+          business_type: document.getElementById('wl-type').value,
+          website: document.getElementById('wl-website').value,
+          source: 'سایت'
+        })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.error || 'ثبت انجام نشد؛ کمی بعد دوباره امتحان کن.');
+          return j;
+        });
+      }).then(function (j) {
+        show(j.duplicate
+          ? 'این پیج و شماره قبلاً در فهرست انتظار ثبت شده؛ نوبتت سر جایش است ✓'
+          : 'ثبت شد ✓ اسمت در فهرست انتظار پایلوت است؛ وقتی نوبتت شد خبرت می‌کنیم.', true);
+        form.reset();
+      }).catch(function (err) {
+        show(err.message || 'ثبت انجام نشد؛ کمی بعد دوباره امتحان کن.', false);
+      }).finally(function () { btn.disabled = false; });
+    });
+  })();
+  </script>
 
   <section class="alt" id="contact">
     <div class="wrap">
